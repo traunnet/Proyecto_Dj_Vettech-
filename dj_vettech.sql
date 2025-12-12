@@ -246,25 +246,33 @@ INSERT INTO tipo_servicio (id_servicio,tipo,descripcion,precio,duracion) VALUES
     (3,'GUÍA_NUTRICIONAL','Consejos nutricionales',60000.00,'00:40:00'),
     (4,'PLAN_SALUD','Plan de salud preventivo',150000.00,'01:00:00'),
     (5,'ESTETICA','Servicio de baño y peluquería',80000.00,'01:30:00');
+    
+-- Citas 
+INSERT INTO cita (id_cliente, id_mascota, id_veterinario, id_servicio, fecha_cita, hora_cita, estado_cita, motivo) VALUES
+    (1, 1, 6, 1, '2025-06-01', '09:00:00', 'PROGRAMADA', 'Chequeo general'),
+    (1, 1, 6, 2, '2025-06-10', '10:30:00', 'PROGRAMADA', 'Control de pulgas'),
+    (2, 2, 7, 1, '2025-06-05', '14:00:00', 'PROGRAMADA', 'Consulta general'),
+    (2, 2, 7, 3, '2025-06-15', '11:30:00', 'PROGRAMADA', 'Guía nutricional'),
+    (5, 10, 8, 4, '2025-06-04', '16:00:00', 'PROGRAMADA', 'Plan de salud preventivo'),
+    (10, 13, 9, 5, '2025-06-12', '08:30:00', 'PROGRAMADA', 'Estética - Baño y corte');
 
 -- mascotas 
 INSERT INTO mascota (nombre,edad,especie,sexo,raza,color,fecha_nacimiento,cantidad_visitas,id_cliente) VALUES
-    ('Firulais',3,'Perro','MACHO','Labrador','Marrón','2020-01-01',4,1),
-    ('Misu',2,'Gato','HEMBRA','Persa','Blanco','2021-06-15',2,2),
-    ('Rocky',1,'Perro','MACHO','Bulldog','Negro','2022-09-20',1,5),
-    ('Luna',4,'Gato','HEMBRA','Siamés','Gris','2019-04-10',5,5),
-    ('Max',2,'Perro','MACHO','Beagle','Tricolor','2022-02-20',3,10),
-    ('Nala',1,'Gato','HEMBRA','Maine Coon','Marrón','2023-01-05',1,11),
-    ('Thor',5,'Perro','MACHO','Pastor Alemán','Negro','2018-07-07',6,12),
-    ('Milo',3,'Gato','MACHO','Bengalí','Naranja','2021-09-09',4,13),
-    ('Bella',4,'Perro','HEMBRA','Golden','Dorado','2019-05-05',5,14),
-    ('Simba',2,'Gato','MACHO','Persa','Blanco','2022-03-03',2,15),
-    ('Oreo',3,'Conejo','MACHO','Angora','BlancoNegro','2021-11-11',3,16),
-    ('Rocky Jr.',1,'Perro','MACHO','Bulldog','Gris','2024-02-02',1,17),
-    ('Coco',2,'Loro','HEMBRA','Amazonas','Verde','2023-06-06',2,1),
-    ('Rex',6,'Perro','MACHO','Rottweiler','Negro','2017-08-08',7,2),
-    ('Kiwi',1,'Gato','HEMBRA','Exótico','Beige','2024-03-03',1,3);
-
+	('Max', 3, 'Perro', 'MACHO', 'Labrador', 'Marrón', '2024-02-01', 1, 1),
+	('Luna', 2, 'Gato', 'HEMBRA', 'Siames', 'Blanco', '2024-02-01', 1, 2),
+	('Rocky', 4, 'Perro', 'MACHO', 'Pastor Alemán', 'Negro', '2024-02-01', 1, 5),
+	('Mia', 1, 'Gato', 'HEMBRA', 'Persa', 'Gris', '2024-02-01', 1, 5),
+	('Toby', 5, 'Perro', 'MACHO', 'Beagle', 'Tricolor', '2024-02-02', 1, 10),
+	('Nala', 3, 'Gato', 'HEMBRA', 'Angora', 'Blanco', '2024-02-02', 1, 11),
+	('Simba', 2, 'Perro', 'MACHO', 'Golden Retriever', 'Dorado', '2024-02-02', 1, 12),
+	('Coco', 1, 'Gato', 'MACHO', 'Bombay', 'Negro', '2024-02-02', 1, 13),
+	('Bella', 4, 'Perro', 'HEMBRA', 'Poodle', 'Blanco', '2024-02-02', 1, 14),
+	('Zeus', 6, 'Perro', 'MACHO', 'Rottweiler', 'Negro', '2024-02-02', 1, 15),
+	('Lola', 2, 'Gato', 'HEMBRA', 'Mestizo', 'Naranja', '2024-02-02', 1, 16),
+	('Bobby', 3, 'Perro', 'MACHO', 'French Poodle', 'Blanco', '2024-02-02', 1, 1),
+	('Peluza', 1, 'Gato', 'HEMBRA', 'Persa', 'Blanco', '2024-02-02', 1, 2),
+	('Thor', 4, 'Perro', 'MACHO', 'Pitbull', 'Gris', '2024-02-02', 1, 3);
+    
 -- tipo_producto
 INSERT INTO tipo_producto (id_tipo_producto,nombre_producto,categoria,descripcion,precio_unitario) VALUES
     (1,'Shampoo para perros','Higiene','Limpieza de pelaje',15000.00),
@@ -361,7 +369,7 @@ INSERT INTO ventas (id_venta,id_vet,id_cliente,fecha_venta,total) VALUES
     (7,6,14,'2025-05-15 09:20:00',50000.00),
     (8,7,15,'2025-05-16 16:50:00',48000.00),
     (9,8,16,'2025-05-17 08:25:00',18000.00),
-    (10,9,17,'2025-05-18 13:55:00',55000.00),
+    (10,9,1,'2025-05-18 13:55:00',55000.00),
     (11,6,1,'2025-05-19 10:15:00',60000.00),
     (12,7,2,'2025-05-20 11:35:00',25000.00),
     (13,8,5,'2025-05-21 12:05:00',60000.00),
@@ -709,4 +717,3 @@ CREATE TABLE historial_clinico_versiones (
 
 
 -- FIN del script corregido
-flush tables;
