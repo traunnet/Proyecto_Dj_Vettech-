@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<f:metadata>
+    <f:viewParam name="id" value="#{mascotaBean.idMascotaTemp}" />
+    <f:viewAction action="#{mascotaBean.cargarClienteDesdeSesion}" />
+    <f:viewAction action="#{mascotaBean.cargarPorTemp}" />
+</f:metadata>
+
+<h:head>
+    <title>Editar Mascota</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+
+    <!-- Flatpickr -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"/>
+
+    <!-- Estilos del INDEX -->
+    <style>
+        .bg-verde { background-color: #4CAF50 !important; }
+        .bg-verde-claro { background-color: #E8F5E9 !important; }
+        .text-verde { color: #4CAF50 !important; }
+        .btn-verde { background-color: #4CAF50; border-color: #4CAF50; color: white; }
+        .btn-verde:hover { background-color: #388E3C; border-color: #388E3C; }
+        .table-verde thead { background-color: #388E3C; color: white; }
+        .table-verde tbody tr:hover { background-color: #f1f8e9; }
+        .table-verde { border-radius: 0.5rem; overflow: hidden; }
+    </style>
+</h:head>
+
+<h:body class="bg-verde-claro">
+
+<!-- NAVBAR igual al index -->
+<nav class="navbar navbar-dark bg-verde px-3 shadow-sm">
+    <h:link outcome="index" styleClass="navbar-brand d-flex align-items-center">
+        <i class="bi bi-arrow-left-circle me-2"></i> Volver a Mis Mascotas
+    </h:link>
+    <span class="navbar-text text-white fw-bold fs-5">
+        <i class="bi bi-pencil-square me-2"></i> Editar Mascota
+    </span>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-lg mx-auto" style="max-width:650px;">
+        <div class="card-body">
+
+            <h:form id="editForm">
+                <h3 class="mb-4 text-verde fw-bold">
+                    <i class="bi bi-pencil-square me-2"></i> Editar Mascota
+                </h3>
+
+                <h:messages styleClass="text-danger mb-3" />
+
+                <!-- Nombre / Especie -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>Nombre *</label>
+                        <h:inputText value="#{mascotaBean.mascota.nombre}"
+                                     required="true" styleClass="form-control" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Especie *</label>
+                        <h:inputText value="#{mascotaBean.mascota.especie}"
+                                     required="true" styleClass="form-control" />
+                    </div>
+                </div>
+
+                <!-- Raza / Color -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>Raza *</label>
+                        <h:inputText value="#{mascotaBean.mascota.raza}"
+                                     required="true" styleClass="form-control" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Color *</label>
+                        <h:inputText value="#{mascotaBean.mascota.color}"
+                                     required="true" styleClass="form-control" />
+                    </div>
+                </div>
+
+                <!-- Sexo / Fecha -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>Sexo *</label>
+                        <h:selectOneMenu value="#{mascotaBean.mascota.sexo}"
+                                         required="true" styleClass="form-select">
+                            <f:selectItem itemLabel="Seleccione..." itemValue=""/>
+                            <f:selectItem itemLabel="Macho" itemValue="Macho"/>
+                            <f:selectItem itemLabel="Hembra" itemValue="Hembra"/>
+                        </h:selectOneMenu>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Fecha de nacimiento *</label>
+                        <h:inputText id="fechaEdit"
+                                     value="#{mascotaBean.mascota.fechaNacimiento}"
+                                     styleClass="form-control datepicker"
+                                     required="true" />
+                    </div>
+                </div>
+
+                <h:inputHidden value="#{mascotaBean.mascota.edad}" />
+
+                <div class="d-flex justify-content-end mt-4">
+                    <h:commandButton value="Actualizar"
+                                     action="#{mascotaBean.actualizar}"
+                                     styleClass="btn btn-verde me-2"/>
+
+                    <h:link outcome="index"
+                            value="Cancelar"
+                            styleClass="btn btn-secondary"/>
+                </div>
+
+            </h:form>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    flatpickr(".datepicker", {
+        dateFormat: "Y-m-d",
+        allowInput: true
+    });
+</script>
+
+</h:body>
+</html>

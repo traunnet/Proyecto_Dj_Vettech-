@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      class="h-100">
+
+<f:metadata>
+    <f:viewAction action="#{citaBean.cargarClienteDesdeSesion}" />
+</f:metadata>
+
+<h:head>
+    <title>Programar Nueva Cita</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+
+    <!-- Flatpickr -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"/>
+
+    <style>
+        .bg-verde { background-color: #4CAF50 !important; }
+        .bg-verde-claro { background-color: #E8F5E9 !important; }
+        .text-verde { color: #4CAF50 !important; }
+        .btn-verde { background-color: #4CAF50; border-color: #4CAF50; color: white; }
+        .btn-verde:hover { background-color: #388E3C; border-color: #388E3C; }
+    </style>
+</h:head>
+
+<h:body class="bg-verde-claro">
+
+<nav class="navbar navbar-dark bg-verde px-3 shadow-sm">
+    <a href="index.xhtml"
+       class="navbar-brand d-flex align-items-center">
+        <i class="bi bi-arrow-left-circle me-2"></i> Volver a Citas
+    </a>
+
+    <span class="navbar-text text-white fw-bold fs-5">
+        <i class="bi bi-plus-circle me-2"></i> Programar Nueva Cita
+    </span>
+</nav>
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg">
+        <div class="card-body">
+
+            <h:form id="formNuevaCita">
+
+                <h3 class="text-verde fw-bold mb-4">Información de la Cita</h3>
+
+                <div class="row mb-3">
+
+                    <!-- Mascota -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Mascota</label>
+                        <h:selectOneMenu value="#{citaBean.cita.idMascota}"
+                                         styleClass="form-select">
+                            <f:selectItem itemLabel="Seleccione..." itemValue="" />
+                            <f:selectItems value="#{citaBean.mascotas}"
+                                           var="m"
+                                           itemLabel="#{m.nombre}"
+                                           itemValue="#{m.idMascota}" />
+                        </h:selectOneMenu>
+                    </div>
+
+                    <!-- Servicio -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Servicio</label>
+                        <h:selectOneMenu value="#{citaBean.cita.idServicio}"
+                                         styleClass="form-select">
+                            <f:selectItem itemLabel="Seleccione..." itemValue="" />
+                            <f:selectItems value="#{citaBean.servicios}"
+                                           var="s"
+                                           itemLabel="#{s.tipo} - $#{s.precio}"
+                                           itemValue="#{s.idServicio}" />
+                        </h:selectOneMenu>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+
+                    <!-- Veterinario -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Veterinario</label>
+                        <h:selectOneMenu value="#{citaBean.cita.idVeterinario}"
+                            styleClass="form-select">
+                            <f:selectItem itemLabel="Seleccione..." itemValue="" />
+                            <f:selectItems value="#{citaBean.veterinarios}"
+                            var="v"
+                            itemLabel="#{v.nombreUsuario} #{v.apellidoUsuario}"
+                            itemValue="#{v.id_veterinario}" />
+                        </h:selectOneMenu>
+
+                    </div>
+
+                    <!-- Fecha con Flatpickr -->
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Fecha</label>
+                        <h:inputText id="fechaCita"
+                                     value="#{citaBean.cita.fechaCita}"
+                                     styleClass="form-control flatpickr-date" />
+                    </div>
+
+                    <!-- Hora con Flatpickr -->
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Hora</label>
+                        <h:inputText id="horaCita"
+                                     value="#{citaBean.cita.horaCita}"
+                                     styleClass="form-control flatpickr-time" />
+                    </div>
+                </div>
+
+                <!-- Motivo -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Motivo</label>
+                    <h:inputTextarea value="#{citaBean.cita.motivo}"
+                                     rows="3"
+                                     styleClass="form-control" />
+                </div>
+
+                <div class="d-flex justify-content-end">
+                    <h:commandButton value="Registrar Cita"
+                                     styleClass="btn btn-verde btn-lg"
+                                     action="#{citaBean.registrar}" />
+                </div>
+
+            </h:form>
+
+        </div>
+    </div>
+
+</div>
+
+<footer class="bg-dark text-white text-center py-3 mt-4">
+    © 2025 Luppy &amp; sus Mascotas
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        flatpickr(".flatpickr-date", {
+            dateFormat: "Y-m-d",
+            minDate: "today",
+            disable: [
+                function(date) {
+                    return (date.getDay() === 0);
+                }
+            ]
+        });
+
+        flatpickr(".flatpickr-time", {
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: "H:i:S",
+            time_24hr: true,
+            minuteIncrement: 15
+        });
+
+    });
+</script>
+
+</h:body>
+</html>

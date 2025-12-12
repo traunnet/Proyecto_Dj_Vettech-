@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<h:head>
+    <title>Historial Clínico | Luppy</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+</h:head>
+
+<h:body style="background-color: #f4f7f6;">
+    <nav class="navbar navbar-dark bg-primary shadow-sm mb-4">
+        <div class="container">
+            <h:link outcome="dashboard.xhtml" styleClass="navbar-brand fw-bold">
+                <i class="bi bi-arrow-left-circle me-2"></i> Volver al Dashboard
+            </h:link>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm mb-4" style="border-radius: 15px;">
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-3 text-primary"><i class="bi bi-search me-2"></i>Pacientes</h5>
+                        <h:form id="formBusqueda">
+                            <div class="list-group list-group-flush">
+                                <h:commandLink action="#{historialBean.cargarHistorialMascota(1, 'Bobby')}" 
+                                               styleClass="list-group-item list-group-item-action border-0 rounded-3 mb-2 bg-light">
+                                    <i class="bi bi-dog me-2 text-primary"></i> Ver Historial de Bobby
+                                    <f:ajax render=":panelHistorial :nombreTitulo" />
+                                </h:commandLink>
+                            </div>
+                        </h:form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="card border-0 shadow-sm" style="border-radius: 15px;">
+                    <div class="card-header bg-white py-3 border-0">
+                        <h4 class="mb-0 fw-bold text-secondary">
+                            <i class="bi bi-file-earmark-medical me-2 text-primary"></i>
+                            Mascota: <h:outputText id="nombreTitulo" value="#{historialBean.nombreMascotaSeleccionada}" />
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <h:panelGroup id="panelHistorial">
+                            <h:panelGroup rendered="#{empty historialBean.listaHistorial}">
+                                <div class="text-center py-5">
+                                    <p class="text-muted">No se han encontrado registros para esta mascota.</p>
+                                </div>
+                            </h:panelGroup>
+
+                            <h:panelGroup rendered="#{not empty historialBean.listaHistorial}">
+                                <ui:repeat value="#{historialBean.listaHistorial}" var="h">
+                                    <div class="mb-4 ps-3 border-start border-primary border-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="badge bg-primary">
+                                                <h:outputText value="#{h.fecha}">
+                                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                                </h:outputText>
+                                            </span>
+                                            <small class="text-muted fw-bold">Dr. #{h.nombreVeterinario}</small>
+                                        </div>
+                                        
+                                        <h6 class="fw-bold text-dark mt-2 small">MOTIVO:</h6>
+                                        <p class="text-muted small mb-2">#{h.motivoConsulta}</p>
+
+                                        <h6 class="fw-bold text-dark small">DIAGNÓSTICO:</h6>
+                                        <p class="text-muted small mb-2">#{h.diagnostico}</p>
+
+                                        <h6 class="fw-bold text-dark small">TRATAMIENTO Y MEDICACIÓN:</h6>
+                                        <div class="bg-light p-2 rounded small text-muted">
+                                            #{h.tratamiento} | <strong>Med:</strong> #{h.medicacion} (#{h.frecuencia})
+                                        </div>
+                                        <hr class="text-light mt-3"/>
+                                    </div>
+                                </ui:repeat>
+                            </h:panelGroup>
+                        </h:panelGroup>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</h:body>
+</html>

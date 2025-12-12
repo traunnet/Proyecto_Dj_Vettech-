@@ -5,145 +5,205 @@
 
 <f:metadata>
     <f:viewAction action="#{loginBean.verif_sesion('CLIENTE')}" />
+    <f:viewAction action="#{mascotaBean.setIdCliente(loginBean.idUsuario)}" />
 </f:metadata>
 
-<head>
+<h:head>
     <meta charset="UTF-8" />
-    <title>Dashboard Cliente</title>
+    <title>Dashboard Cliente | Luppy</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 
     <style>
+        /* Definición de colores Luppy */
+        :root {
+            --verde-luppy: #4CAF50;
+            --verde-oscuro: #388E3C;
+            --verde-claro: #E8F5E9;
+            --sidebar-bg: #212529;
+        }
+
         body {
+            background-color: #f4f7f6;
             min-height: 100vh;
             display: flex;
             overflow-x: hidden;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
         }
+
+        /* SIDEBAR */
         #sidebar {
             min-width: 250px;
             max-width: 250px;
-            background: #343a40;
+            background: var(--sidebar-bg);
             color: #fff;
+            transition: all 0.3s;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
         }
+
+        .sidebar-header {
+            padding: 20px;
+            background: rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
         #sidebar a {
-            color: #adb5bd;
+            color: #ced4da;
             text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            transition: 0.3s;
+            border-radius: 5px;
+            margin: 2px 10px;
         }
+
         #sidebar a:hover {
+            background: var(--verde-luppy);
             color: #fff;
         }
+
+        /* CONTENIDO */
         .content {
             width: 100%;
         }
+
+        .navbar-luppy {
+            background: white !important;
+            border-bottom: 2px solid var(--verde-luppy);
+        }
+
+        /* TARJETAS */
+        .card-custom {
+            border: none;
+            border-radius: 12px;
+            border-top: 4px solid var(--verde-luppy);
+            transition: transform 0.2s;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon-box {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
     </style>
-</head>
+</h:head>
 
-<body>
+<h:body>
 
-    <!-- SIDEBAR -->
-    <div id="sidebar" class="d-flex flex-column p-3">
-        <h4 class="text-white mb-4">Cliente</h4>
+    <div id="sidebar" class="d-flex flex-column p-0">
+        <div class="sidebar-header">
+            <h4 class="text-white fw-bold mb-0">LUPPY</h4>
+            <small class="text-success">Panel Cliente</small>
+        </div>
 
-        <ul class="nav nav-pills flex-column mb-auto">
-            <li class="nav-item mb-2">
-                <a href="#" class="nav-link text-white">
-                    <i class="bi bi-house-door"></i> Inicio
+        <ul class="nav nav-pills flex-column mb-auto mt-3">
+            <li class="nav-item">
+                <a href="#{request.contextPath}/faces/mascota/index.xhtml">
+                    <i class="bi bi-paw me-2"></i> Mascotas
                 </a>
             </li>
-            <li class="nav-item mb-2">
-                <a href="#" class="nav-link text-white">
-                    <i class="bi bi-calendar2-check"></i> Mis Citas
+            <li class="nav-item">
+                <a href="#{request.contextPath}/faces/cliente/cita_cliente/index.xhtml">
+                    <i class="bi bi-calendar-event me-2"></i> Citas
                 </a>
             </li>
-            <li class="nav-item mb-2">
-                <a href="#" class="nav-link text-white">
-                    <i class="bi bi-file-medical"></i> Historial Médico
-                </a>
-            </li>
-            <li class="nav-item mb-2">
-                <a href="#" class="nav-link text-white">
-                    <i class="bi bi-credit-card"></i> Pagos
-                </a>
+            <li class="nav-item">
+                 <a href="#{request.contextPath}/faces/cliente/tienda/index.xhtml">
+                     <i class="bi bi-bag-check me-2"></i> Tienda Luppy
+                 </a>
             </li>
         </ul>
 
-        <hr class="text-white"/>
-
-        <h:form>
-            <h:commandButton value="Cerrar Sesión" action="#{loginBean.cerrar_sesion}"
-                             styleClass="btn btn-danger w-100" />
-        </h:form>
+        <div class="p-3">
+            <hr class="text-white"/>
+            <h:form>
+                <h:commandButton value="Cerrar Sesión" action="#{loginBean.cerrar_sesion}"
+                                 styleClass="btn btn-outline-danger w-100 fw-bold" />
+            </h:form>
+        </div>
     </div>
 
-    <!-- CONTENIDO -->
     <div class="content">
         
-        <!-- NAVBAR -->
-        <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm px-4">
-            <span class="navbar-brand mb-0 h4">Dashboard Cliente</span>
+        <nav class="navbar navbar-expand-lg navbar-light navbar-luppy shadow-sm px-4 py-3">
+            <span class="navbar-brand mb-0 h4 fw-bold">Dashboard Cliente</span>
 
             <div class="ms-auto d-flex align-items-center">
-                <h5 class="me-3 mb-0">
-                    <i class="bi bi-person-circle"></i>
-                    #{loginBean.nombreUsuario}
-                </h5>
-            </div>
-        </nav>
 
-        <!-- MAIN CONTENT -->
-        <div class="container py-4">
-
-            <h3 class="mb-4">Resumen General</h3>
-
-            <div class="row">
-
-                <!-- Tarjeta 1 -->
-                <div class="col-md-4 mb-3">
-                    <div class="card shadow-sm">
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                <i class="bi bi-calendar2-check text-primary"></i>
-                                Próxima Cita
-                            </h5>
-                            <p class="card-text">No tienes citas programadas.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tarjeta 2 -->
-                <div class="col-md-4 mb-3">
-                    <div class="card shadow-sm">
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                <i class="bi bi-heart-pulse text-danger"></i>
-                                Estado de Mascotas
-                            </h5>
-                            <p class="card-text">0 mascotas registradas.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tarjeta 3 -->
-                <div class="col-md-4 mb-3">
-                    <div class="card shadow-sm">
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                <i class="bi bi-credit-card text-success"></i>
-                                Pagos Pendientes
-                            </h5>
-                            <p class="card-text">No tienes pagos pendientes.</p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+    <div class="bg-verde-claro px-3 py-1 rounded-pill border border-success me-3">
+        <h5 class="mb-0 text-dark fs-6 fw-bold d-flex align-items-center">
+            <i class="bi bi-person-circle text-success me-1"></i>
+            #{loginBean.nombreUsuario}
+        </h5>
+    </div>
+            <a href="#{request.contextPath}/faces/cliente/perfil.xhtml"
+                class="btn btn-outline-success rounded-circle d-flex justify-content-center align-items-center"
+                style="width: 45px; height: 45px;">
+                <i class="bi bi-person-lines-fill fs-5"></i>
+            </a>
 
         </div>
 
+        </nav>
+
+        <div class="container py-4">
+            <div class="d-flex align-items-center mb-4">
+                <div class="bg-verde-luppy p-2 rounded-3 me-3">
+                    <i class="bi bi-speedometer2 text-white fs-4"></i>
+                </div>
+                <h3 class="mb-0 fw-bold">Resumen General</h3>
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow-sm card-custom h-100">
+                        <div class="card-body text-center">
+                            <div class="icon-box text-primary">
+                                <i class="bi bi-calendar2-check"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Próxima Cita</h5>
+                            <br/>
+                            <a href="#{request.contextPath}/faces/cliente/cita_cliente/index.xhtml" class="btn btn-sm btn-outline-primary rounded-pill">Gestionar Citas</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow-sm card-custom h-100">
+                        <div class="card-body text-center">
+                            <div class="icon-box text-danger">
+                                <i class="bi bi-heart-pulse"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Estado de Mascotas</h5>
+                            <br/>
+                            <a href="#{request.contextPath}/faces/mascota/index.xhtml" class="btn btn-sm btn-outline-danger rounded-pill">Ver Mascotas</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow-sm card-custom h-100">
+                        <div class="card-body text-center">
+                            <div class="icon-box text-success">
+                                <i class="bi bi-shop"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Tienda Luppy</h5>
+                            <p class="card-text text-muted">Explora productos para tu mascota.</p>
+                            <a href="#{request.contextPath}/faces/cliente/tienda/index.xhtml" class="btn btn-sm btn-success rounded-pill px-3">Ir a Comprar</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-</body>
+</h:body>
 </html>

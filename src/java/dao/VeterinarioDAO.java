@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
 import modelo.Veterinario;
 
 public class VeterinarioDAO {
@@ -22,23 +23,23 @@ public class VeterinarioDAO {
     public List<Veterinario> listarV() {
         List<Veterinario> lista = new ArrayList<>();
 
-        String sql = "SELECT v.id_veterinario, v.numero_licencia, v.especialidad, "
-                   + "v.anios_experiencia, v.id_usuario, "
-                   + "u.nombre AS usuario_nombre, u.apellido AS usuario_apellido "
-                   + "FROM veterinario v "
-                   + "LEFT JOIN usuario u ON v.id_usuario = u.id_usuario "
-                   + "ORDER BY v.id_veterinario DESC";
+        String sql = "SELECT v.id_veterinario, v.numero_licencia, v.especialidad, " +
+                     "v.anios_experiencia, " +
+                     "u.nombre AS usuario_nombre, u.apellido AS usuario_apellido " +
+                     "FROM veterinario v " +
+                     "INNER JOIN usuario u ON v.id_veterinario = u.id_usuario " +
+                     "ORDER BY v.id_veterinario DESC";
 
         try (PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
+
                 Veterinario v = new Veterinario();
                 v.setId_veterinario(rs.getInt("id_veterinario"));
                 v.setNumero_licencia(rs.getString("numero_licencia"));
                 v.setEspecialidad(rs.getString("especialidad"));
                 v.setAnios_experiencia(rs.getInt("anios_experiencia"));
-                v.setId_usuario(rs.getInt("id_usuario"));
 
                 v.setNombreUsuario(rs.getString("usuario_nombre"));
                 v.setApellidoUsuario(rs.getString("usuario_apellido"));
@@ -47,81 +48,47 @@ public class VeterinarioDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("Error al listar veterinarios: " + e.getMessage());
+            System.err.println("ERROR listarV(): " + e.getMessage());
         }
 
         return lista;
     }
 
     // ===========================================================
-    // INSERTAR
+    // INSERTAR (IMPORTANTE)
     // ===========================================================
-    public void guardar(Veterinario vr) {
-        String sql = "INSERT INTO veterinario "
-                   + "(numero_licencia, especialidad, anios_experiencia, id_usuario) "
-                   + "VALUES (?, ?, ?, ?)";
+    // En tu BD v.id_veterinario = usuario.id_usuario
+    public void guardar(Veterinario v) {
+
+        String sql = "INSERT INTO veterinario " +
+                     "(id_veterinario, numero_licencia, especialidad, anios_experiencia) " +
+                     "VALUES (?, ?, ?, ?)";
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, vr.getNumero_licencia());
-            ps.setString(2, vr.getEspecialidad());
-            ps.setInt(3, vr.getAnios_experiencia());
-            ps.setInt(4, vr.getId_usuario());
+
+            ps.setInt(1, v.getId_veterinario()); // mismo id del usuario
+            ps.setString(2, v.getNumero_licencia());
+            ps.setString(3, v.getEspecialidad());
+            ps.setInt(4, v.getAnios_experiencia());
+
             ps.executeUpdate();
 
         } catch (SQLException e) {
-            System.err.println("Error guardando veterinario: " + e.getMessage());
+            System.err.println("ERROR guardando veterinario: " + e.getMessage());
         }
     }
 
     // ===========================================================
-    // BUSCAR SIMPLE
+    // BUSCAR
     // ===========================================================
     public Veterinario buscar(int id) {
 
-        String sql = "SELECT v.id_veterinario, v.numero_licencia, v.especialidad, "
-                   + "v.anios_experiencia, v.id_usuario, "
-                   + "u.nombre AS usuario_nombre, u.apellido AS usuario_apellido "
-                   + "FROM veterinario v "
-                   + "LEFT JOIN usuario u ON v.id_usuario = u.id_usuario "
-                   + "WHERE v.id_veterinario = ?";
-
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, id);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    Veterinario v = new Veterinario();
-
-                    v.setId_veterinario(rs.getInt("id_veterinario"));
-                    v.setNumero_licencia(rs.getString("numero_licencia"));
-                    v.setEspecialidad(rs.getString("especialidad"));
-                    v.setAnios_experiencia(rs.getInt("anios_experiencia"));
-                    v.setId_usuario(rs.getInt("id_usuario"));
-
-                    v.setNombreUsuario(rs.getString("usuario_nombre"));
-                    v.setApellidoUsuario(rs.getString("usuario_apellido"));
-
-                    return v;
-                }
-            }
-
-        } catch (SQLException e) {
-            System.err.println("Error al buscar veterinario: " + e.getMessage());
-        }
-
-        return null;
-    }
-
-    // ===========================================================
-    // BUSCAR COMPLETO (PARA EDITAR)
-    // ===========================================================
-    public Veterinario buscarCompleto(int id) {
-
-        String sql = "SELECT v.*, "
-                   + "u.nombre AS usuario_nombre, u.apellido AS usuario_apellido "
-                   + "FROM veterinario v "
-                   + "INNER JOIN usuario u ON v.id_usuario = u.id_usuario "
-                   + "WHERE v.id_veterinario = ?";
+        String sql = "SELECT v.id_veterinario, v.numero_licencia, v.especialidad, " +
+                     "v.anios_experiencia, " +
+                     "u.nombre AS usuario_nombre, u.apellido AS usuario_apellido " +
+                     "FROM veterinario v " +
+                     "INNER JOIN usuario u ON v.id_veterinario = u.id_usuario " +
+                     "WHERE v.id_veterinario = ?";
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {
 
@@ -129,45 +96,41 @@ public class VeterinarioDAO {
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
+                Veterinario v = new Veterinario();
 
-                Veterinario vet = new Veterinario();
+                v.setId_veterinario(rs.getInt("id_veterinario"));
+                v.setNumero_licencia(rs.getString("numero_licencia"));
+                v.setEspecialidad(rs.getString("especialidad"));
+                v.setAnios_experiencia(rs.getInt("anios_experiencia"));
+                v.setNombreUsuario(rs.getString("usuario_nombre"));
+                v.setApellidoUsuario(rs.getString("usuario_apellido"));
 
-                vet.setId_veterinario(rs.getInt("id_veterinario"));
-                vet.setId_usuario(rs.getInt("id_usuario"));
-                vet.setNumero_licencia(rs.getString("numero_licencia"));
-                vet.setEspecialidad(rs.getString("especialidad"));
-                vet.setAnios_experiencia(rs.getInt("anios_experiencia"));
-
-                vet.setNombreUsuario(rs.getString("usuario_nombre"));
-                vet.setApellidoUsuario(rs.getString("usuario_apellido"));
-
-                return vet;
+                return v;
             }
 
         } catch (SQLException e) {
-            System.err.println("Error buscarCompleto: " + e.getMessage());
+            System.err.println("ERROR buscar(): " + e.getMessage());
         }
 
         return null;
     }
 
     // ===========================================================
-    // VERIFICAR SI UN USUARIO YA ES VETERINARIO
+    // EXISTE (VERIFICA POR ID VETERINARIO)
     // ===========================================================
     public boolean existePorUsuario(int id_usuario) {
 
-        String sql = "SELECT COUNT(*) FROM veterinario WHERE id_usuario = ?";
+        String sql = "SELECT COUNT(*) FROM veterinario WHERE id_veterinario = ?";
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, id_usuario);
 
-            try (ResultSet rs = ps.executeQuery()) {
-                return rs.next() && rs.getInt(1) > 0;
-            }
+            ResultSet rs = ps.executeQuery();
+            return rs.next() && rs.getInt(1) > 0;
 
         } catch (SQLException e) {
-            System.err.println("Error existePorUsuario: " + e.getMessage());
+            System.err.println("ERROR existePorUsuario: " + e.getMessage());
         }
 
         return false;
@@ -176,24 +139,23 @@ public class VeterinarioDAO {
     // ===========================================================
     // ACTUALIZAR
     // ===========================================================
-    public void actualizar(Veterinario vr) {
+    public void actualizar(Veterinario v) {
 
-        String sql = "UPDATE veterinario SET "
-                   + "numero_licencia=?, especialidad=?, anios_experiencia=?, id_usuario=? "
-                   + "WHERE id_veterinario=?";
+        String sql = "UPDATE veterinario SET " +
+                     "numero_licencia=?, especialidad=?, anios_experiencia=? " +
+                     "WHERE id_veterinario=?";
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setString(1, vr.getNumero_licencia());
-            ps.setString(2, vr.getEspecialidad());
-            ps.setInt(3, vr.getAnios_experiencia());
-            ps.setInt(4, vr.getId_usuario());
-            ps.setInt(5, vr.getId_veterinario());
+            ps.setString(1, v.getNumero_licencia());
+            ps.setString(2, v.getEspecialidad());
+            ps.setInt(3, v.getAnios_experiencia());
+            ps.setInt(4, v.getId_veterinario());
 
             ps.executeUpdate();
 
         } catch (SQLException e) {
-            System.err.println("Error actualizando veterinario: " + e.getMessage());
+            System.err.println("ERROR actualizar(): " + e.getMessage());
         }
     }
 
@@ -210,7 +172,7 @@ public class VeterinarioDAO {
             ps.executeUpdate();
 
         } catch (SQLException e) {
-            System.err.println("Error eliminando veterinario: " + e.getMessage());
+            System.err.println("ERROR eliminar(): " + e.getMessage());
         }
     }
 }

@@ -205,26 +205,25 @@ INSERT INTO rol (id_rol,nombre_rol,descripcion) VALUES
 
 -- usuarios
 INSERT INTO usuario (id_usuario,tipo_doc,nombre,apellido,correo,telefono,direccion,contrasena,id_rol) VALUES
-    (1,'CC','Ana','Gómez','ana@correo.com','3111111111','Cra 10 #20-30','12345',3),
-    (2,'CC','Carlos','Pérez','carlos@correo.com','3222222222','Calle 45 #12-50','abcde',3),
-    (3,'CE','Laura','Ríos','laura@correo.com','3333333333','Av 3 #4-56','qwerty',3),
-    (4,'TI','Luis','Martínez','luis@correo.com','3444444444','Calle 9 #6-12','clave1',3),
-    (5,'CC','Camila','Torres','camila@correo.com','3555555555','Cra 80 #25-50','123cam',3),
-    (6,'CC','Maria','Elena','mariaelenaballesterosgonzalez@gmail.com','3106642475','Cra 37D Sur #72J-39','eflenab1972',2),
-    (7,'CC','Marina','Ballestero','mballesteros1968@gmail.com','3005467125','Cra 86A #92-32','oifs3993k',2),
-    (8,'CE','Viviana','López','vianloci@gmail.com','3008906953','Cra 69 #76A-12 Sur','~X>16)m9',2),
-    (9,'CC','Yamile','López','yamile85lopez@gmail.com','3209840690','Cra 69 #76A-12 Sur','ya12lopa',2),
-    (10,'CE','Katherin','Camacho','kathe0608@gmail.com','3022230382','Cra 69 #76A-12 Sur','9H575y4D',3),
-    (11,'CC','Paula','Hernández','paulasamhernandez@gmail.com','3227320347','Cra 69 #76A-12 Sur','3r4srx2C',3),
-    (12,'CC','Giovanny','Jimenez','giovanny79497600@gmail.com','3197825433','Cra 37D Sur #72J-39','FUSgc5it23',3),
-    (13,'CC','Eliecer','Jimenez','eliecerjimenez1956@gmail.com','3106823411','Cra 80 #69-70','Vg0miQP53R',3),
-    (14,'CC','Camila','Pascal','pascalc465@gmail.com','3112457821','Av 3 #4-56','10ERO1Ppof',3),
-    (15,'CE','Ana','Gomez','ana12@gmail.com','3112457812','Cra 10 #20-30','n444D7T2l2',3),
-    (16,'CC','Carlos','Perez','carlos45p@gmail.com','3265451232','Calle 45 #12-50','7jd9d7WBi2',3),
-    (17,'CC','Laura','Rios','luarars132@gmail.com','3124577812','Cra 69 #76A-12 Sur','UQe87K1',3),
-    (18,'CC','Jonathan','Jimenez','jonathanalejandroj218@gmail.com','3208623727','Cra 37D Sur #72J-39','hdkhdk809',1),
-    (19,'TI','Juan','Cadenas','juanpahernandezc911@gmail.com','3212548712','KR 15A Este #71 Sur-32','Cjuan1245',1),
-    (20,'TI','Danna','Arévalo','dannasofiaarevalo282904@gmail.com','3013455548','Cra 69 #76A-12 Sur','Danna123',1);
+     (1,'CC','Ana','Gómez','ana@correo.com','3111111111','Cra 10 #20-30','b3961a145094ebeffc9b05ff9b56e5e7b8de3418fdba53dd28d10d103cbafc81',3),
+    (2,'CC','Carlos','Pérez','carlos@correo.com','3222222222','Calle 45 #12-50','f405d1868a29367ca394d5562d61f536fb651371205a1b3faa71dc65dd8280ea',3),
+    (3,'CE','Laura','Ríos','laura@correo.com','3333333333','Av 3 #4-56','aa8b971b59fd67eda6e369941af72ee174f9eddd7edf7227b50105e549b2b29d',3),
+    (4,'TI','Luis','Martínez','luis@correo.com','3444444444','Calle 9 #6-12','2bafb50145e5c9df7407571f3ef91ee7648b5b7b6e33d3ae43b08ccebd4f407e',3),
+    (5,'CC','Camila','Torres','camila@correo.com','3555555555','Cra 80 #25-50','0c1e27ed392d5fb1b1226c60f2355b2c23b6caeee3c486040f8497efd144369d',3),
+    (6,'CC','Maria','Elena','mariaelenaballesterosgonzalez@correo.com','3106642475','Cra 37D Sur #72J-39','e00fb9fcd09516723a342892a9958539fa1329517e09a15886db87a51c844de6',2),
+    (7,'CC','Marina','Ballestero','mballesteros1968@correo.com','3005467125','Cra 86A #92-32','97945ea8bab24d2a70b1210d707adb6b8472657b86eb4cafafad3697d5ecf765',2),
+    (8,'CE','Viviana','López','vianloci@correo.com','3008906953','Cra 69 #76A-12 Sur','3dd164a9b7d80d08a10cdfef5cfa4b1c59acfb3eb15f56ebd93bacd358b11ade',2),
+    (9,'CC','Yamile','López','yamile85lopez@correo.com','3209840690','Cra 69 #76A-12 Sur','38610333a40e499cdc7bd827a84a6065a12a6446a8c5ef5c28afc036fef59143',2),
+    (10,'CE','Katherin','Camacho','kathe0608@correo.com','3022230382','Cra 69 #76A-12 Sur','cf1da13029cb1098c22945883d9dde2db417f8ea7f26f7ed089f15b54a3591a1',3),
+    (11,'CC','Paula','Hernández','paulasamhernandez@correo.com','3227320347','Cra 69 #76A-12 Sur','c6ae239d922b99c75ae4cd5224f5a1f71db77011eac04ca0c331a524105ca4fb',3),
+    (12,'CC','Giovanny','Jimenez','giovanny79497600@correo.com','3197825433','Cra 37D Sur #72J-39','a6210a994aef3b592a22154b0d5aad9fff73f6c99fee844ef8514a1392caf17c',3),
+    (13,'CC','Eliecer','Jimenez','eliecerjimenez1956@correo.com','3106823411','Cra 80 #69-70','3e552156fec683fac4d921357ea078042bdbef9025e05890bc40d0392524d706',3),
+    (14,'CC','Camila','Pascal','pascalc465@correo.com','3112457821','Av 3 #4-56','5713bad1b223e673178c7b3b5599dbd285638f8376ec5142da13012369f41c9c',3),
+    (15,'CE','Ana','Gomez','ana12@correo.com','3112457812','Cra 10 #20-30','a700c48518065029e5bda7ad1418a47caa7c6c9df45851808eccfb96220e3bff',3),
+    (16,'CC','Carlos','Perez','carlos45p@correo.com','3265451232','Calle 45 #12-50','3b80ab55f49cda34d62fce0e159128e1d8a1447bfd755a83b61c8770a65e71e9',3),
+    (17,'CC','Jonathan','Jimenez','jonathanalejandroj218@correo.com','3208623727','Cra 37D Sur #72J-39','647120314945a2f1931e8a9001d0b373ce8ee9f006d8d49987320170510d9c3c',1),
+    (18,'TI','Juan','Cadenas','juanpahernandezc911@correo.com','3212548712','KR 15A Este #71 Sur-32','50619c5aa63621f1268405b0f8e376b17b851a507c699f3ff282591c129aa87d',1),
+    (19,'TI','Danna','Arévalo','dannasofiaarevalo282904@correo.com','3013455548','Cra 69 #76A-12 Sur','1abe810780f4982036e2800d213f1a72952598dd5990a388914d3670f5a2167e',1);
 
 -- veterinarios (usuarios que actúan como veterinarios; su id debe existir en usuario)
 INSERT INTO veterinario (id_veterinario,numero_licencia,especialidad,anios_experiencia) VALUES

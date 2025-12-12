@@ -22,6 +22,9 @@ public class LoginBean implements Serializable {
     private String nombreUsuario = "";
     private byte[] fotoPerfil;
 
+    // *** CAMPO NECESARIO PARA LAS MASCOTAS ***
+    private int idUsuario;
+
     public Usuario getUsuario() { return usuario; }
     public void setUsuario(Usuario usuario) { this.usuario = usuario; }
 
@@ -30,73 +33,94 @@ public class LoginBean implements Serializable {
 
     public String getNombreUsuario() { return nombreUsuario; }
 
-
-public String autenticar() {
-
-    try (Connection con = ConnBD.conectar()) {
-
-        String pwd = Utils.encriptar(usuario.getContrasena());
-
-        String sql = "SELECT u.*, r.nombre_rol "
-                + "FROM usuario u "
-                + "LEFT JOIN rol r ON u.id_rol = r.id_rol "
-                + "WHERE u.correo = ? AND u.contrasena = ?";
-
-        PreparedStatement ps = con.prepareStatement(sql);
-        ps.setString(1, usuario.getCorreo());
-        ps.setString(2, pwd);
-
-        ResultSet rs = ps.executeQuery();
-
-        if (rs.next()) {
-
-            String nombreCompleto = rs.getString("nombre") + " " + rs.getString("apellido");
-            String rol = rs.getString("nombre_rol");
-            int idUsuario = rs.getInt("id_usuario");
-
-            fotoPerfil = rs.getBytes("foto_perfil");
-
-            FacesContext ctx = FacesContext.getCurrentInstance();
-            ctx.getExternalContext().getSessionMap().put("user", nombreCompleto);
-            ctx.getExternalContext().getSessionMap().put("tipo", rol.toUpperCase());
-            ctx.getExternalContext().getSessionMap().put("id_usuario", idUsuario);
-
-            switch (rol.toUpperCase()) {
-                case "ADMINISTRADOR": return "/admin/index?faces-redirect=true";
-                case "VETERINARIO":   return "/veterinario/dashboard?faces-redirect=true";
-                case "CLIENTE":       return "/cliente/dashboard?faces-redirect=true";
-                default:              return "/sinacceso?faces-redirect=true";
-            }
-
-        } else {
- 
-            try {
-                FacesContext ctx = FacesContext.getCurrentInstance();
-                ctx.getExternalContext().redirect("error.xhtml");
-                ctx.responseComplete();
-                return null;
-            } catch (IOException e) {
-                e.printStackTrace();
-                return null;
-            }
-        }
-
-    } catch (Exception e) {
-        e.printStackTrace();
-        FacesContext.getCurrentInstance().addMessage(null,
-                new FacesMessage(FacesMessage.SEVERITY_FATAL,
-                        "Error interno en el servidor", null));
-        return null;
+    // *** GETTER / SETTER PARA EL ID DEL USUARIO ***
+    public int getIdUsuario() {
+        return idUsuario;
     }
-}
+
+    public void setIdUsuario(int idUsuario) {
+        this.idUsuario = idUsuario;
+    }
 
 
+    // ----------------------------------------------------------
+    //                 MÉTODO DE AUTENTICACIÓN
+    // ----------------------------------------------------------
+
+    public String autenticar() {
+
+        try (Connection con = ConnBD.conectar()) {
+
+            String pwd = Utils.encriptar(usuario.getContrasena());
+
+            String sql = "SELECT u.*, r.nombre_rol "
+                    + "FROM usuario u "
+                    + "LEFT JOIN rol r ON u.id_rol = r.id_rol "
+                    + "WHERE u.correo = ? AND u.contrasena = ?";
+
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, usuario.getCorreo());
+            ps.setString(2, pwd);
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+
+                String nombreCompleto = rs.getString("nombre") + " " + rs.getString("apellido");
+                String rol = rs.getString("nombre_rol");
+
+                // *** GUARDAR ID EN EL BEAN ***
+                this.idUsuario = rs.getInt("id_usuario");
+
+                fotoPerfil = rs.getBytes("foto_perfil");
+
+                FacesContext ctx = FacesContext.getCurrentInstance();
+                ctx.getExternalContext().getSessionMap().put("user", nombreCompleto);
+                ctx.getExternalContext().getSessionMap().put("tipo", rol.toUpperCase());
+                ctx.getExternalContext().getSessionMap().put("id_usuario", this.idUsuario);
+                ctx.getExternalContext().getSessionMap().put("id_cliente", this.idUsuario);
+
+
+                switch (rol.toUpperCase()) {
+                    case "ADMINISTRADOR": return "/admin/index?faces-redirect=true";
+                    case "VETERINARIO":   return "/veterinario/dashboard?faces-redirect=true";
+                    case "CLIENTE":       return "/cliente/dashboard?faces-redirect=true";
+                    default:              return "/sinacceso?faces-redirect=true";
+                }
+
+            } else {
+
+                try {
+                    FacesContext ctx = FacesContext.getCurrentInstance();
+                    ctx.getExternalContext().redirect("error.xhtml");
+                    ctx.responseComplete();
+                    return null;
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    return null;
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_FATAL,
+                            "Error interno en el servidor", null));
+            return null;
+        }
+    }
+
+
+
+    // ----------------------------------------------------------
+    //                    MÉTODO REGISTRAR
+    // ----------------------------------------------------------
 
     public String registrar() {
         UsuarioDAO udao = new UsuarioDAO();
 
         try {
-           
+
             Usuario existente = udao.buscarPorCorreo(nuevoUsuario.getCorreo());
             if (existente != null) {
                 FacesContext.getCurrentInstance().addMessage(null,
@@ -105,7 +129,6 @@ public String autenticar() {
                 return null;
             }
 
-   
             if (nuevoUsuario.getContrasena() == null || nuevoUsuario.getContrasena().trim().isEmpty()) {
                 FacesContext.getCurrentInstance().addMessage(null,
                         new FacesMessage(FacesMessage.SEVERITY_WARN,
@@ -113,25 +136,24 @@ public String autenticar() {
                 return null;
             }
 
- 
             nuevoUsuario.setContrasena(Utils.encriptar(nuevoUsuario.getContrasena()));
-
-
-            nuevoUsuario.setIdRol(3);
-
+            nuevoUsuario.setIdRol(3); // CLIENTE
 
             udao.guardar(nuevoUsuario);
 
 
             Usuario u = udao.buscarPorCorreo(nuevoUsuario.getCorreo());
 
+            // *** GUARDAR ID EN EL BEAN ***
+            this.idUsuario = u.getIdUsuario();
 
             FacesContext ctx = FacesContext.getCurrentInstance();
             ctx.getExternalContext().getSessionMap().put("user", u.getNombre() + " " + u.getApellido());
             ctx.getExternalContext().getSessionMap().put("tipo", "CLIENTE");
-            ctx.getExternalContext().getSessionMap().put("id_usuario", u.getIdUsuario());
+            ctx.getExternalContext().getSessionMap().put("id_usuario", this.idUsuario);
+            ctx.getExternalContext().getSessionMap().put("id_cliente", this.idUsuario);
 
-     
+
             return "/faces/cliente/dashboard.xhtml?faces-redirect=true";
 
 
@@ -145,12 +167,20 @@ public String autenticar() {
     }
 
 
+    // ----------------------------------------------------------
+    //                   CERRAR SESIÓN
+    // ----------------------------------------------------------
 
     public String cerrar_sesion() {
         FacesContext ctx = FacesContext.getCurrentInstance();
         ctx.getExternalContext().invalidateSession();
         return "/login?faces-redirect=true";
     }
+
+
+    // ----------------------------------------------------------
+    //                     VERIFICAR SESIÓN
+    // ----------------------------------------------------------
 
     public void verif_sesion(String tipoRequerido) {
         FacesContext ctx = FacesContext.getCurrentInstance();
@@ -166,6 +196,11 @@ public String autenticar() {
         nombreUsuario = user;
     }
 
+
+    // ----------------------------------------------------------
+    //                    REDIRECCIÓN
+    // ----------------------------------------------------------
+
     private void redirect(String ruta) {
         try {
             FacesContext ctx = FacesContext.getCurrentInstance();
@@ -177,3 +212,4 @@ public String autenticar() {
         }
     }
 }
+ 

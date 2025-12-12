@@ -25,60 +25,50 @@
     <h:form>
         <div class="container">
 
-            <!-- Botones superiores -->
-            <h:commandLink value="Nuevo Cliente"
-                           class="text-primary"
-                           action="nuevo" />
+            <!-- BOTONES SUPERIORES -->
+            <h:link outcome="nuevo" value="Nuevo Cliente"
+                    styleClass="text-primary"/>
 
-            <h:commandLink value="Menú Anterior"
-                           class="text-secondary"
-                           action="/faces/admin/index"
-                           style="margin-left: 15px;" />
+            <h:link outcome="/admin/index"
+                    value="Menú Anterior"
+                    styleClass="text-secondary"
+                    style="margin-left: 15px;" />
 
             <br/><br/>
 
-            <!-- TABLA -->
+            <!-- TABLA CLIENTES -->
             <h:dataTable value="#{clienteBean.listaClientes}" var="cli"
                          styleClass="table table-bordered table-striped">
 
                 <h:column>
-                    <f:facet name="header">
-                        <h:outputLabel value="ID Cliente"/>
-                    </f:facet>
-                    <h:outputText value="#{cli.idCliente}" />
+                    <f:facet name="header">ID Cliente</f:facet>
+                    #{cli.idCliente}
                 </h:column>
 
                 <h:column>
-                    <f:facet name="header">
-                        <h:outputLabel value="Fecha Registro"/>
-                    </f:facet>
-                    <h:outputText value="#{cli.fechaRegistro}" />
+                    <f:facet name="header">Fecha Registro</f:facet>
+                    #{cli.fechaRegistro}
                 </h:column>
 
                 <h:column>
-                    <f:facet name="header">
-                        <h:outputLabel value="Mascotas Registradas"/>
-                    </f:facet>
-                    <h:outputText value="#{cli.mascotasRegistradas}" />
+                    <f:facet name="header">Mascotas Registradas</f:facet>
+                    #{cli.mascotasRegistradas}
                 </h:column>
 
                 <h:column>
-                    <f:facet name="header">
-                        <h:outputLabel value="Opciones"/>
-                    </f:facet>
+                    <f:facet name="header">Opciones</f:facet>
 
-                    <div align="center">
+                    <div class="text-center">
 
                         <!-- EDITAR -->
-                        <h:commandLink class="text-success"
-                                       action="editar">
+                        <h:commandLink action="editar" styleClass="text-success">
                             <f:setPropertyActionListener value="#{cli.idCliente}"
                                                          target="#{clienteBean.cliente.idCliente}" />
                             <i class="bi bi-pencil-square"></i> Editar
                         </h:commandLink>
 
                         <!-- ELIMINAR -->
-                        <h:commandLink class="text-danger"
+                        <h:commandLink styleClass="text-danger"
                                        style="margin-left: 15px;"
                                        action="#{clienteBean.eliminar(cli.idCliente)}"
                                        onclick="return confirm('¿Eliminar cliente #{cli.idCliente}?');">
@@ -86,6 +76,7 @@
                         </h:commandLink>
 
                     </div>
+
                 </h:column>
 
             </h:dataTable>

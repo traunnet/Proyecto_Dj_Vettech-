@@ -3,11 +3,19 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/web/usuarios/index.xhtml</file>
-            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/src/java/dao/UsuarioDAO.java</file>
-            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/src/java/beans/UsuarioBean.java</file>
-            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/src/java/modelo/Veterinario.java</file>
-            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/src/java/modelo/Usuario.java</file>
+            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/web/veterinario/dashboard.xhtml</file>
+            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/src/java/dao/InventarioDAO.java</file>
+            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/src/java/beans/InventarioBean.java</file>
+            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/web/veterinario/inventario.xhtml</file>
+            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/src/java/reportes/ReporteInventarioExcelBean.java</file>
+            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/src/java/beans/PerfilBean.java</file>
+            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/web/veterinario/perfil.xhtml</file>
+            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/src/java/beans/LoginBean.java</file>
+            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/web/cliente/dashboard.xhtml</file>
+            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/src/java/beans/CitaBean.java</file>
+            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/web/cliente/cita_cliente/index.xhtml</file>
+            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/src/java/reportes/ReporteHistorialBean.java</file>
+            <file>file:/C:/Users/FAMILIA%20HERNANDEZ/Desktop/dj_vettech/src/java/reportes/ReporteCitaBean.java</file>
         </group>
     </open-files>
 </project-private>

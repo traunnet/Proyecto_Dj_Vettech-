@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<h:head>
+    <meta charset="UTF-8" />
+    <title>Tienda | Luppy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+    <style>
+        :root { --verde-luppy: #4CAF50; --verde-claro: #E8F5E9; }
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', sans-serif; }
+        .tienda-header { background: white; padding: 2rem; border-radius: 15px; margin-bottom: 2rem; border-bottom: 4px solid var(--verde-luppy); }
+        .card-producto { border: none; border-radius: 15px; transition: 0.3s; background: white; }
+        .card-producto:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .btn-verde { background-color: var(--verde-luppy); color: white; border-radius: 10px; font-weight: bold; transition: 0.3s; }
+        .btn-verde:hover { background-color: #388E3C; color: white; }
+    </style>
+</h:head>
+<h:body>
+    <h:form id="mainForm">
+        <div class="container-fluid py-5">
+            <div class="row px-4">
+                <div class="col-md-8">
+                    <div class="tienda-header shadow-sm d-flex justify-content-between align-items-center p-4 bg-white mb-4 rounded-4">
+                        <h2 class="fw-bold m-0 text-verde"><i class="bi bi-shop me-2"></i>Tienda</h2>
+                            <h:link outcome="/cliente/dashboard.xhtml" 
+                                styleClass="btn btn-outline-secondary rounded-pill d-flex align-items-center px-3" 
+                                style="text-decoration: none;">
+                                <i class="bi bi-arrow-left-circle me-2"></i> Volver al Dashboard
+                            </h:link>
+                    </div>
+                    <h:panelGroup id="catalogo" layout="block" class="row">
+                        <ui:repeat value="#{tiendaBean.productos}" var="p">
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="card h-100 border-0 shadow-sm card-producto">
+                                    <div class="card-body">
+                                        <h5 class="fw-bold">#{p.nombre}</h5>
+                                        <p class="small text-muted">#{p.descripcion}</p>
+                                        <h5 class="text-success fw-bold">$ #{p.precio}</h5>
+                                    </div>
+                                    <div class="card-footer bg-transparent border-0 pb-3">
+                                        <h:commandLink action="#{tiendaBean.agregarAlCarrito(p)}" styleClass="btn btn-verde w-100">
+                                            <f:ajax render="mainForm:carritoPanel" />
+                                            <i class="bi bi-plus-circle me-1"></i> Agregar
+                                        </h:commandLink>
+                                    </div>
+                                </div>
+                            </div>
+                        </ui:repeat>
+                    </h:panelGroup>
+                </div>
+
+                <div class="col-md-4">
+                    <h:panelGroup id="carritoPanel">
+                        <div class="card shadow border-0 rounded-4 sticky-top" style="top: 20px;">
+                            <h:panelGroup rendered="#{tiendaBean.idUltimaVenta > 0}">
+                                <div class="card-body text-center p-5">
+                                    <div class="text-success display-1 mb-3"><i class="bi bi-check-circle-fill"></i></div>
+                                    <h4 class="fw-bold">¡Compra Exitosa!</h4>
+                                    <p class="text-muted small">Factura # #{tiendaBean.idUltimaVenta}</p>
+                                    <h:commandLink action="#{reporteFacturaBean.generarFactura(tiendaBean.idUltimaVenta)}" styleClass="btn btn-dark btn-lg w-100 rounded-pill mt-3">
+                                        <i class="bi bi-file-earmark-pdf me-2"></i> Descargar Factura
+                                    </h:commandLink>
+                                    <h:commandLink action="#{tiendaBean.limpiarVentaActual()}" styleClass="btn btn-link text-muted mt-2">
+                                        <f:ajax render="mainForm" />
+                                        Nueva Compra
+                                    </h:commandLink>
+                                </div>
+                            </h:panelGroup>
+
+                            <h:panelGroup rendered="#{tiendaBean.idUltimaVenta == 0}">
+                                <div class="card-header bg-dark text-white p-3 rounded-top-4">
+                                    <h5 class="m-0"><i class="bi bi-cart3 me-2"></i>Tu Carrito</h5>
+                                </div>
+                                <div class="card-body p-0" style="max-height: 400px; overflow-y: auto;">
+                                    <h:panelGroup rendered="#{empty tiendaBean.carrito}">
+                                        <div class="text-center p-5 text-muted">
+                                            <i class="bi bi-cart-x display-4"></i>
+                                            <p class="mt-2">El carrito está vacío</p>
+                                        </div>
+                                    </h:panelGroup>
+                                    <ul class="list-group list-group-flush">
+                                        <ui:repeat value="#{tiendaBean.carrito}" var="item">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                                                <div>
+                                                    <h6 class="mb-0 fw-bold">#{item.producto.nombre}</h6>
+                                                    <small class="text-muted">#{item.cantidad} x $#{item.producto.precio}</small>
+                                                </div>
+                                                <h:commandLink action="#{tiendaBean.eliminarDelCarrito(item)}" styleClass="text-danger">
+                                                    <f:ajax render="mainForm:carritoPanel" />
+                                                    <i class="bi bi-trash"></i>
+                                                </h:commandLink>
+                                            </li>
+                                        </ui:repeat>
+                                    </ul>
+                                </div>
+                                <div class="card-footer bg-light p-4 rounded-bottom-4">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span class="h5 m-0">Total:</span>
+                                        <span class="h5 m-0 fw-bold text-success">$ #{tiendaBean.totalCarrito}</span>
+                                    </div>
+                                    <h:commandLink action="#{tiendaBean.finalizarCompra(loginBean.idUsuario)}" styleClass="btn btn-success btn-lg w-100 rounded-pill shadow-sm" rendered="#{not empty tiendaBean.carrito}">
+                                        <f:ajax execute="@form" render="mainForm:carritoPanel" />
+                                        <i class="bi bi-check2-circle me-1"></i> Finalizar Compra
+                                    </h:commandLink>
+                                </div>
+                            </h:panelGroup>
+                        </div>
+                    </h:panelGroup>
+                </div>
+            </div>
+        </div>
+    </h:form>
+</h:body>
+</html>
